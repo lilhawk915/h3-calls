@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H3 Call Scripts</title><meta name="robots" content="noindex"><style>
+:root{--bg:#f7f6f3;--card:#fff;--ink:#1d1d1b;--muted:#6b6a66;--line:#e4e2dc;--accent:#1f5f8b;--turn:#8a4b00;--hold:#fff4d6;--go:#e3f4e6;--warn:#fde8e4;--dark:#2a2a28;--saybg:#e8f1f8}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1d;--ink:#ecebe7;--muted:#a3a29c;--line:#34332f;--accent:#7fb6dd;--turn:#f0b56a;--hold:#3a3018;--go:#1c3322;--warn:#3d221d;--dark:#000;--saybg:#18293a}}
+*{box-sizing:border-box}html,body{overflow-x:hidden}main,.step,.banner,details,p,li{overflow-wrap:anywhere;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:860px;margin:0 auto;padding:10px 16px 0}.brand{font-weight:700;font-size:15px;color:var(--muted)}
+nav{display:flex;gap:4px;overflow-x:auto}nav a{padding:10px 14px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;font-weight:600}
+nav a.on{color:var(--accent);border-color:var(--accent)}
+main{max-width:860px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:26px;margin:8px 0 12px}h3{font-size:19px;margin:28px 0 8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px 8px;margin:12px 0}.step h3{margin-top:14px}
+.turn{color:var(--turn);font-weight:600}.tag{font-size:12px;background:var(--line);border-radius:4px;padding:2px 6px;vertical-align:2px}
+.banner{border-radius:10px;padding:12px 16px;margin:14px 0;font-weight:600}.banner.hold{background:var(--hold)}.banner.go{background:var(--go)}.banner.warn{background:var(--warn)}.banner.dark{background:var(--dark);color:#f2f1ed;font-weight:500}
+.excel{border-left:4px solid var(--accent);background:var(--bg);padding:8px 12px;margin:8px 0;border-radius:4px}.excel.top{background:var(--card)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}th,td{border:1px solid var(--line);padding:8px;overflow-wrap:normal;white-space:nowrap;text-align:left;vertical-align:top}th{background:var(--bg)}
+.soon{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px 12px}
+.muted{color:var(--muted);font-weight:400;font-size:14px}.big{font-size:34px;font-weight:700;margin-top:4px}.big.good,td.good{color:#1e7b3a}.big.ok,td.ok{color:#a06a00}.big.bad,td.bad{color:#b3261e}
+.meter{height:8px;background:var(--line);border-radius:4px;margin:8px 0}.meter span{display:block;height:100%;border-radius:4px}.meter .good{background:#2e9e4f}.meter .ok{background:#d49a1f}.meter .bad{background:#d2483c}
+ul.kv{list-style:none;padding:0;margin:8px 0 0}ul.kv li{display:flex;justify-content:space-between;color:var(--ink);font-size:15px;border-top:1px solid var(--line);padding:5px 0}
+li{margin:6px 0;color:var(--muted);font-size:15px}li strong{color:var(--ink)}
+.say{color:var(--ink);font-weight:600;font-size:17px}
+p.say{background:var(--saybg);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;font-size:18px}
+p.note,.note{color:var(--muted);font-size:15px;font-weight:400}p.cue{margin:14px 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.sayline{font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:0 0 12px}.legend span{padding:3px 8px;border-radius:4px}
+.legend .k1{background:var(--saybg);border-left:4px solid var(--accent);font-weight:600}.legend .k2{color:var(--muted)}.legend .k3{color:var(--turn);font-weight:600}</style></head>
+<body><header><div class="bar"><div class="brand">H3 Call Scripts</div><nav><a href="../cold-call/" class="on">Cold Call</a><a href="../luis/" class="">Luis: Cold Call to Close</a><a href="../follow-up/" class="">Follow-Up Call</a><a href="../curative/" class="">Curative</a></nav></div></header>
+<main><h1>Cold Call</h1><div class="legend"><span class="k1">Bold = say this</span><span class="k2">Gray = notes for you</span><span class="k3">Orange = seller talks</span></div>
+<p class="note">Oct 19, 2026 · @Ryan · Updated Dec 7, 2026 (no company name unless asked)</p>
+<p class="note">The cold call has one job: make a friend and find out why they&#x27;d sell. Get a general feel for the condition, and leave the details, mortgage, and numbers to Luis. Talk like a neighbor, ask one question at a time, and let them do 80% of the talking.</p>
+<h3>1. The mindset: be their friend</h3>
+<p class="note">People sell to people they like and trust. Sound like you&#x27;re calling an old friend, not reading a script.</p>
+<ul>
+<li><strong>Smile when you dial.</strong> They can hear it. Bring easy, relaxed energy and match their tone and pace.</li>
+<li><strong>Use their first name</strong> two or three times, not every sentence.</li>
+<li><strong>Ask one question, then stop talking.</strong> Silence is fine. Let them fill it.</li>
+<li><strong>80/20 rule.</strong> 80% of the call is about them and their life, 20% is about the house.</li>
+<li><strong>Be curious, not pushy.</strong> <span class="say">&quot;Tell me more about that&quot;</span> beats any rebuttal.</li>
+<li><strong>Find common ground.</strong> How long they&#x27;ve lived there, where they grew up, the area, their plans. Write personal notes in the CRM (pets, kids&#x27; sports, a trip coming up) so the next call picks up where you left off.</li>
+<li><strong>Laugh, relax, be human.</strong> If they&#x27;re having a bad day, say so: <span class="say">&quot;Sounds like a rough week.&quot;</span></li>
+<li><strong>Never argue about price.</strong> Write it down and move on.</li>
+<li><strong>Be honest.</strong> Never claim to live somewhere you don&#x27;t. Don&#x27;t say the company name unless they ask. When they ask, always tell them: H3 HomeBuyers.</li>
+<li><strong>Only say what is true about us.</strong> Use the Results Driven words for who approves the offer (<span class="say">&quot;finance team,&quot;</span> <span class="say">&quot;funding department,&quot;</span> <span class="say">&quot;underwriter&quot;</span>), and never say we don&#x27;t buy a kind of house. We work for the seller to get their offer approved. If you don&#x27;t know the answer, say <span class="say">&quot;Good question. Luis can answer that one.&quot;</span></li>
+<li><strong>Don&#x27;t ask</strong> about age, marriage, kids, health, or religion. Let them bring it up.</li>
+</ul>
+<p class="note"><strong>Stay unbothered.</strong> You talk to homeowners all day, and buying houses is routine. You&#x27;re not trying to get <em>this</em> house. You&#x27;re just seeing if it&#x27;s a fit. Keep a calm, matter-of-fact tone, and never say <span class="say">&quot;we&#x27;d love to,&quot;</span> <span class="say">&quot;we really want it,&quot;</span> <span class="say">&quot;we need more houses,&quot;</span> or anything that sounds excited about the property. If it&#x27;s not a fit, that&#x27;s fine. There&#x27;s always the next call.</p>
+<h3>2. The opener (first 10 seconds)</h3>
+<p class="note">The opener confirms you have the owner before you say anything about the property. Say it casually, almost like you&#x27;re a little embarrassed to be calling.</p>
+<p class="cue"><strong>Cold callers:</strong></p>
+<p class="say">&quot;Hi, is this [First Name]?&quot;</p>
+<p class="cue"><strong>When they say yes:</strong></p>
+<p class="say">&quot;Hey [First Name], this is [Caller]. I know this is a little random, but I&#x27;m with a local home buyer here in [Town]. I was just calling about your place on [Street]. Did you have any plans for it?&quot;</p>
+<p class="note"><strong>Then stop talking.</strong> Count to three in your head. Let them answer first, even if the quiet feels long.</p>
+<p class="note">Swap the town to match the lead: <strong>Dayton</strong> (Montgomery), <strong>Xenia or Fairborn</strong> (Greene), <strong>Springfield</strong> (Clark).</p>
+<p class="cue"><strong>Then branch:</strong></p>
+<ul>
+<li><strong><span class="say">&quot;Yes / that&#x27;s me&quot;</span></strong> → say the opener above, then go to step 3.</li>
+<li><strong><span class="say">&quot;Who is this?&quot;</span></strong> → <span class="say">&quot;Totally fair question. My name is [Caller], and I buy houses in the [Town] area. I was calling about your place on [Street].&quot;</span> Only give the company name if they ask for it.</li>
+<li><strong><span class="say">&quot;Wrong number&quot;</span></strong> → <span class="say">&quot;Oh, sorry about that! Any chance you know [Owner Name]? … No worries, I&#x27;ll take you off the list. Have a good one.&quot;</span> Mark it as a wrong number.</li>
+<li><strong><span class="say">&quot;That&#x27;s my mom/dad&quot;</span> or <span class="say">&quot;they passed&quot;</span></strong> → slow down. <span class="say">&quot;Oh, I&#x27;m so sorry to hear that. Are you the one helping the family with the house?&quot;</span> Only continue if yes.</li>
+</ul>
+<p class="note">Use the street name only, never the full address, until they confirm they own it. Never mention foreclosure, probate, or back taxes.</p>
+<h3>3. Any plans for it?</h3>
+<p class="note"><span class="say">&quot;Did you have any plans for it?&quot;</span> works better than <span class="say">&quot;Would you be open to an offer?&quot;</span> An offer question gets a quick no. A plans question gets them talking about their life, and that is where the reason to sell is. Their answer tells you where to go:</p>
+<ul>
+<li><strong><span class="say">&quot;What do you mean?&quot;</span> / <span class="say">&quot;No plans&quot;</span></strong> → <span class="say">&quot;Oh, just seeing if you&#x27;d ever think about selling it. Is it a rental right now, or are you living there?&quot;</span> Go to step 4.</li>
+<li><strong>They pause or sound unsure</strong> → <span class="say">&quot;Just out of curiosity, would you have any interest in selling now or in the near future?&quot;</span> Use this only when they hesitate.</li>
+<li><strong>Thinking about selling / maybe / depends on the price</strong> → step 4.</li>
+<li><strong><span class="say">&quot;How much would you give me?&quot;</span></strong> → <span class="say">&quot;Totally fair question. It really depends on the condition, so let me ask you a couple quick things about the place so we&#x27;re not guessing.&quot;</span> Go to step 4.</li>
+<li><strong><span class="say">&quot;Not right now&quot;</span></strong> → <span class="say">&quot;No problem at all. Is that a not-ever, or more of a not-right-now?&quot;</span> If not right now: <span class="say">&quot;Would it be okay if we checked back in a few months?&quot;</span> Set the follow-up.</li>
+<li><strong><span class="say">&quot;It&#x27;s listed&quot;</span> / <span class="say">&quot;I rent it out&quot;</span></strong> → <span class="say">&quot;Oh, nice. How&#x27;s that going?&quot;</span> Stay curious for a few seconds. Tired landlords and stale listings often turn into deals.</li>
+<li><strong>Hard no</strong> → <span class="say">&quot;Totally understand. Thanks for your time, have a great day.&quot;</span> Mark it not interested.</li>
+</ul>
+<h3>4. Motivation: why would they sell?</h3>
+<p class="note">This is the most important part of the call. Ask, then listen. Every answer is a door to the next question.</p>
+<p class="cue"><strong>Start here (skip it if you already asked in step 3):</strong></p>
+<p class="say">&quot;Gotcha. Is it a rental right now, or are you living there?&quot;</p>
+<p class="note">This is an easy, factual question, so it gets them talking without feeling put on the spot. Then follow their answer:</p>
+<ul>
+<li><strong>Rental:</strong> <span class="say">&quot;How&#x27;s being a landlord treating you?&quot;</span> then <span class="say">&quot;What&#x27;s the plan for the tenants if you sold?&quot;</span></li>
+<li><strong>Living there:</strong> <span class="say">&quot;If you sold, what&#x27;s the game plan? Where would you go?&quot;</span></li>
+<li><strong>Vacant:</strong> <span class="say">&quot;How long has it been sitting empty?&quot;</span> then <span class="say">&quot;What&#x27;s kept you from doing something with it?&quot;</span></li>
+</ul>
+<p class="note">Then go for the why:</p>
+<p class="say">&quot;So what&#x27;s got you even thinking about it?&quot;</p>
+<p class="cue"><strong>Then dig deeper, one at a time:</strong></p>
+<ul>
+<li><span class="say">&quot;Tell me more about that.&quot;</span></li>
+<li><span class="say">&quot;When you say [their words], what do you mean?&quot;</span></li>
+<li>Mirror their last few words: <span class="say">&quot;…too much to keep up with?&quot;</span></li>
+<li><span class="say">&quot;How long have you been dealing with that?&quot;</span></li>
+<li><span class="say">&quot;Is that a big deal or a little deal for you?&quot;</span></li>
+<li><span class="say">&quot;How long have you been thinking about selling?&quot;</span></li>
+</ul>
+<p class="cue"><strong>Build the friendship while you dig:</strong></p>
+<ul>
+<li><span class="say">&quot;How long have you had the place?&quot;</span></li>
+<li><span class="say">&quot;Are you from around [Town] originally?&quot;</span></li>
+<li><span class="say">&quot;If you did sell, what would that let you do next?&quot;</span></li>
+<li>Share a quick story: <span class="say">&quot;We just helped a lady over in Beavercreek in almost the same spot. She was so relieved to not deal with it anymore.&quot;</span> Only use stories that are true.</li>
+</ul>
+<p class="cue"><strong>Timeline:</strong></p>
+<p class="say">&quot;And if you did decide to sell, do you have a timeframe in mind, or are you pretty flexible?&quot;</p>
+<p class="cue"><strong>Decision-makers:</strong></p>
+<p class="say">&quot;Is anyone else on the deed, or anyone who&#x27;d want to be part of the decision?&quot;</p>
+<p class="note">What you&#x27;re listening for: money pressure, a move, a death in the family, tired of repairs, tired of tenants, a life change. Write their exact words in the CRM. The acquisitions call will use them.</p>
+<h3>5. A quick feel for the house</h3>
+<p class="note">Keep this short and general. You just want to know if it&#x27;s move-in ready or needs work. Luis handles the details.</p>
+<p class="say">&quot;And how&#x27;s the house itself holding up? On a scale of 1 to 10, 10 being move-in ready, where would you put it?&quot;</p>
+<p class="note">Then one follow-up:</p>
+<p class="say">&quot;What would it take to make it a 10?&quot;</p>
+<p class="note">Let them talk. If they mention big stuff (roof, foundation, water, fire damage, <span class="say">&quot;needs everything&quot;</span>), write it down and move on. Don&#x27;t ask room by room.</p>
+<p class="note"><strong>Equity (optional, keep it light).</strong> The lists are priority 1 data, so most owners have equity. Only ask if it comes up naturally, or if something they said makes you wonder:</p>
+<p class="say">&quot;Is it paid off, or is there still a mortgage on it?&quot;</p>
+<p class="note">Take whatever they say and move on. Balances and payoff details are Luis&#x27;s questions.</p>
+<h3>6. Wrap-up and handoff to Luis</h3>
+<p class="note"><strong>Ballpark price</strong> (ask last, never argue):</p>
+<p class="say">&quot;Before I let you go, do you have a number in mind you&#x27;d want to walk away with?&quot;</p>
+<p class="note">If they give one, ask <span class="say">&quot;How&#x27;d you land on that?&quot;</span> and write it down. If they don&#x27;t: <span class="say">&quot;No problem. Is there a number you know you <em>wouldn&#x27;t</em> go below?&quot;</span></p>
+<p class="cue"><strong>Readiness check:</strong></p>
+<p class="say">&quot;On a scale of 1 to 10, 10 being you&#x27;d sell tomorrow if the number was right, where are you at?&quot;</p>
+<p class="cue"><strong>Live transfer (preferred):</strong></p>
+<p class="say">&quot;Okay, this might be one we can make work. Let me grab Luis. He&#x27;s the one who puts the offers together and works with our finance team to get it approved for you. He&#x27;ll ask a few questions about the house and go over numbers with you. Hang on just one sec.&quot;</p>
+<p class="cue"><strong>If no one is available, book the callback:</strong></p>
+<p class="say">&quot;Luis is the one who puts the numbers together. Would later today or tomorrow morning be better for a quick call with him?&quot;</p>
+<p class="note">Lock in a specific time, not <span class="say">&quot;sometime.&quot;</span></p>
+<p class="cue"><strong>Leave them as a friend:</strong></p>
+<p class="say">&quot;[Name], I really appreciate you taking the time. Is it okay if I text you my info so you have it? That way you know it&#x27;s us when we call.&quot;</p>
+<p class="note">Send the contact text right away: your name, H3 HomeBuyers, the office number, and the website.</p>
+<h3>7. If you get voicemail</h3>
+<p class="note">Keep it short. Say your number twice, slowly. Call from the number in the seller&#x27;s <span class="say">&quot;Call From&quot;</span> field, so the number you say is the number that called them.</p>
+<p class="say">&quot;Hey [First Name], this is [Caller]. I buy houses in the [Town] area, and I was calling about your place on [Street]. Give me a call back when you get a sec at [your number]. Again, that&#x27;s [your number]. Thanks!&quot;</p>
+<p class="note"><strong>One voicemail per number per day.</strong> Never call the same number twice in one day. Never mention foreclosure, probate, or back taxes in a voicemail.</p>
+<h3>8. Rebuttals and tricky answers</h3>
+<div class="tbl"><table><tr><th>They say</th><th>You say</th></tr><tr><td><span class="say">&quot;How did you get my number?&quot;</span></td><td><span class="say">&quot;We reach out to owners in the area. Ownership info comes from county public records.&quot;</span></td></tr><tr><td><span class="say">&quot;Just give me an offer.&quot;</span></td><td><span class="say">&quot;Totally fair, and that&#x27;s the goal. I just can&#x27;t throw out a number blind, so I need a couple quick details first. Two minutes, tops.&quot;</span></td></tr><tr><td><span class="say">&quot;Are you a realtor?&quot;</span></td><td><span class="say">&quot;No, we&#x27;re the actual buyer. No commissions, no listing, no showings.&quot;</span></td></tr><tr><td><span class="say">&quot;Who&#x27;s the buyer?&quot;</span></td><td><span class="say">&quot;H3 HomeBuyers. We&#x27;re a local, family-run company out of Xenia. We’re the buyer. We buy the house ourselves.&quot;</span></td></tr><tr><td><span class="say">&quot;I get these calls all the time.&quot;</span></td><td><span class="say">&quot;I bet you do, and I&#x27;m sorry about that. I&#x27;ll keep it quick, and if it&#x27;s not a fit, I&#x27;ll take you off the list.&quot;</span></td></tr><tr><td><span class="say">&quot;Send me something in the mail / email.&quot;</span></td><td><span class="say">&quot;Happy to. What&#x27;s the best email? And so I send something useful, can I ask you two quick questions about the place?&quot;</span></td></tr><tr><td><span class="say">&quot;I&#x27;m not interested.&quot;</span></td><td><span class="say">&quot;No problem at all. Is that a not-ever, or a not-right-now?&quot;</span></td></tr><tr><td><span class="say">&quot;Your number doesn&#x27;t show up when I call.&quot;</span></td><td><span class="say">&quot;You can call this same number back anytime. It rings straight to our office.&quot;</span></td></tr><tr><td><span class="say">&quot;I&#x27;m busy right now.&quot;</span></td><td><span class="say">&quot;Totally get it. Would later today or tomorrow be better? I&#x27;ll keep it to five minutes.&quot;</span></td></tr><tr><td><span class="say">&quot;Take me off your list.&quot;</span></td><td><span class="say">&quot;Absolutely, I&#x27;ll do that right now. Sorry to bother you.&quot;</span> Mark DNC immediately. No pushback.</td></tr><tr><td><span class="say">&quot;What&#x27;s this really about?&quot;</span></td><td><span class="say">&quot;Honestly, just seeing if you had any plans for the place on [Street], or if you&#x27;d ever think about selling it. If not, no hard feelings at all.&quot;</span></td></tr></table></div>
+<h3>9. Cheat sheet</h3>
+<p class="note">Before every handoff, the caller should have these filled in the CRM:</p>
+<div class="tbl"><table><tr><th>Must-have</th><th>What to capture</th></tr><tr><td>Owner confirmed</td><td>Name, and anyone else on the deed or in the decision</td></tr><tr><td>Plans for the house</td><td>What they said about their plans (sell, keep, rent, not sure), plus their 1–10 readiness score</td></tr><tr><td>Motivation</td><td>Why they&#x27;d sell, in their own words, and how long they&#x27;ve thought about it</td></tr><tr><td>Timeline</td><td>Any timeframe they mentioned, or flexible</td></tr><tr><td>Price</td><td>Their number and how they got it, if they shared one</td></tr><tr><td>Friend notes</td><td>Anything personal: how long they&#x27;ve owned it, where they&#x27;re from, family, pets, plans</td></tr><tr><td>Condition (general)</td><td>Their 1–10 rating, what it would take to make it a 10, and any big issues they mentioned</td></tr><tr><td>Equity (if it came up)</td><td>Paid off or still has a mortgage</td></tr></table></div>
+<p class="note"><strong>Remember the order:</strong> Friend → Owner → Any plans? → Motivation → Timeline → Quick condition check → Price → Handoff to Luis. Detailed condition and payoff questions are Luis&#x27;s.</p>
+</main></body></html>

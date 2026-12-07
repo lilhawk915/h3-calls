@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H3 Call Scripts</title><meta name="robots" content="noindex"><style>
+:root{--bg:#f7f6f3;--card:#fff;--ink:#1d1d1b;--muted:#6b6a66;--line:#e4e2dc;--accent:#1f5f8b;--turn:#8a4b00;--hold:#fff4d6;--go:#e3f4e6;--warn:#fde8e4;--dark:#2a2a28;--saybg:#e8f1f8}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1d;--ink:#ecebe7;--muted:#a3a29c;--line:#34332f;--accent:#7fb6dd;--turn:#f0b56a;--hold:#3a3018;--go:#1c3322;--warn:#3d221d;--dark:#000;--saybg:#18293a}}
+*{box-sizing:border-box}html,body{overflow-x:hidden}main,.step,.banner,details,p,li{overflow-wrap:anywhere;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:860px;margin:0 auto;padding:10px 16px 0}.brand{font-weight:700;font-size:15px;color:var(--muted)}
+nav{display:flex;gap:4px;overflow-x:auto}nav a{padding:10px 14px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;font-weight:600}
+nav a.on{color:var(--accent);border-color:var(--accent)}
+main{max-width:860px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:26px;margin:8px 0 12px}h3{font-size:19px;margin:28px 0 8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px 8px;margin:12px 0}.step h3{margin-top:14px}
+.turn{color:var(--turn);font-weight:600}.tag{font-size:12px;background:var(--line);border-radius:4px;padding:2px 6px;vertical-align:2px}
+.banner{border-radius:10px;padding:12px 16px;margin:14px 0;font-weight:600}.banner.hold{background:var(--hold)}.banner.go{background:var(--go)}.banner.warn{background:var(--warn)}.banner.dark{background:var(--dark);color:#f2f1ed;font-weight:500}
+.excel{border-left:4px solid var(--accent);background:var(--bg);padding:8px 12px;margin:8px 0;border-radius:4px}.excel.top{background:var(--card)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}th,td{border:1px solid var(--line);padding:8px;overflow-wrap:normal;white-space:nowrap;text-align:left;vertical-align:top}th{background:var(--bg)}
+.soon{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px 12px}
+.muted{color:var(--muted);font-weight:400;font-size:14px}.big{font-size:34px;font-weight:700;margin-top:4px}.big.good,td.good{color:#1e7b3a}.big.ok,td.ok{color:#a06a00}.big.bad,td.bad{color:#b3261e}
+.meter{height:8px;background:var(--line);border-radius:4px;margin:8px 0}.meter span{display:block;height:100%;border-radius:4px}.meter .good{background:#2e9e4f}.meter .ok{background:#d49a1f}.meter .bad{background:#d2483c}
+ul.kv{list-style:none;padding:0;margin:8px 0 0}ul.kv li{display:flex;justify-content:space-between;color:var(--ink);font-size:15px;border-top:1px solid var(--line);padding:5px 0}
+li{margin:6px 0;color:var(--muted);font-size:15px}li strong{color:var(--ink)}
+.say{color:var(--ink);font-weight:600;font-size:17px}
+p.say{background:var(--saybg);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;font-size:18px}
+p.note,.note{color:var(--muted);font-size:15px;font-weight:400}p.cue{margin:14px 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.sayline{font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:0 0 12px}.legend span{padding:3px 8px;border-radius:4px}
+.legend .k1{background:var(--saybg);border-left:4px solid var(--accent);font-weight:600}.legend .k2{color:var(--muted)}.legend .k3{color:var(--turn);font-weight:600}</style></head>
+<body><header><div class="bar"><div class="brand">H3 Call Scripts</div><nav><a href="../../cold-call/" class="">Cold Call</a><a href="../../luis/" class="">Luis: Cold Call to Close</a><a href="../../follow-up/" class="">Follow-Up Call</a><a href="../../curative/" class="">Curative</a></nav></div></header>
+<main><h1>Your KPIs: Luis</h1>
+<p class="note">The goal every day: every lead on your weekly list gets a text, a call, a voicemail and another text. The texts go out on their own. This page counts the calls. Updated each weeknight after 7:15 PM.</p>
+<p class="note" id="kpi-updated"></p>
+<div id="kpi-cards" class="cards"></div>
+<div id="kpi-weeks"></div>
+<script>
+(async () => {
+  const pct = (a, b) => (b ? Math.round(100 * a / b) : 0);
+  const cls = (p) => (p >= 90 ? 'good' : p >= 60 ? 'ok' : 'bad');
+  const day = (d) => new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' });
+  const monday = (d) => { const x = new Date(d + 'T12:00'); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+  const n = (v) => (v === null || v === undefined ? '–' : v);
+  let data;
+  try {
+    const b64 = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)), (ch) => ch.charCodeAt(0));
+    const env = await (await fetch('./data.enc', { cache: 'no-store' })).json();
+    const key = await crypto.subtle.importKey('raw', b64(location.hash.slice(1)), 'AES-GCM', false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(env.iv) }, key, b64(env.ct));
+    data = JSON.parse(new TextDecoder().decode(plain));
+  } catch { document.getElementById('kpi-cards').innerHTML = '<p>This page needs your private link. Ask Ryan for it.</p>'; return; }
+  document.getElementById('kpi-updated').textContent = 'Last updated ' + new Date(data.updated).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+  const rows = data.rows;
+  const callers = [...new Set(rows.map((r) => r.caller))];
+  const last = rows.length ? rows[rows.length - 1].day : '';
+  document.getElementById('kpi-cards').innerHTML = callers.map((c) => {
+    const r = rows.filter((x) => x.caller === c && x.day === last)[0] || rows.filter((x) => x.caller === c).slice(-1)[0];
+    const p = pct(r.list_called_today, r.list_size);
+    return '<div class="card"><h3>' + c + ' <span class="muted">' + day(r.day) + '</span></h3>' +
+      '<div class="big ' + cls(p) + '">' + r.list_called_today + ' of ' + r.list_size + '</div><div class="muted">leads called (' + p + '%)</div>' +
+      '<div class="meter"><span class="' + cls(p) + '" style="width:' + Math.min(p, 100) + '%"></span></div>' +
+      '<ul class="kv"><li>Called this week <b>' + r.list_called_this_week + ' of ' + r.list_size + '</b></li>' +
+      '<li>Same-day redials (goal 0) <b>' + n(r.repeat_dials) + '</b></li>' +
+      '<li>Talks of 1 min+ <b>' + n(r.list_talks_1min) + '</b></li>' +
+      '<li>Total dials <b>' + n(r.total_dials) + '</b></li>' +
+      '<li>Overdue lead tasks <b>' + n(r.tasks_overdue_lead) + '</b></li></ul></div>';
+  }).join('');
+  const weeks = [...new Set(rows.map((r) => monday(r.day)))].sort().reverse();
+  document.getElementById('kpi-weeks').innerHTML = weeks.map((w) => {
+    const wr = rows.filter((r) => monday(r.day) === w);
+    const body = callers.map((c) => {
+      const cr = wr.filter((r) => r.caller === c);
+      if (!cr.length) return '';
+      return cr.map((r, i) => {
+        const p = pct(r.list_called_today, r.list_size);
+        return '<tr>' + (i === 0 ? '<th rowspan="' + cr.length + '">' + c + '</th>' : '') +
+          '<td>' + day(r.day) + '</td><td class="' + cls(p) + '">' + r.list_called_today + ' / ' + r.list_size + ' (' + p + '%)</td>' +
+          '<td>' + n(r.repeat_dials) + '</td><td>' + n(r.list_talks_1min) + '</td><td>' + n(r.total_dials) + '</td><td>' + n(r.text_replies) + '</td><td>' + n(r.tasks_overdue_lead) + '</td></tr>';
+      }).join('');
+    }).join('');
+    return '<h3>Week of ' + day(w) + '</h3><div class="tbl"><table><tr><th>Caller</th><th>Day</th><th>Leads called</th><th>Redials</th><th>Talks 1 min+</th><th>Dials</th><th>Text replies</th><th>Overdue lead tasks</th></tr>' + body + '</table></div>';
+  }).join('');
+})();
+</script></main></body></html>
