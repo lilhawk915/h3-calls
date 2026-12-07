@@ -58,7 +58,7 @@ p.note,.note{color:var(--muted);font-size:15px;font-weight:400}p.cue{margin:14px
     return '<div class="card"><h3>' + c + ' <span class="muted">' + day(r.day) + '</span></h3>' +
       '<div class="big ' + cls(p) + '">' + Math.min(r.list_called_today, g) + ' of ' + g + '</div><div class="muted">leads called (' + p + '%)</div>' +
       '<div class="meter"><span class="' + cls(p) + '" style="width:' + Math.min(p, 100) + '%"></span></div>' +
-      '<ul class="kv"><li>Called this week <b>' + Math.min(r.list_called_this_week, g) + ' of ' + g + '</b></li>' + (r.list_size > g ? '<li>On the list with no good number <b>' + (r.list_size - g) + '</b></li>' : '') +
+      '<ul class="kv"><li>Called this week <b>' + Math.min(r.list_called_this_week, g) + ' of ' + g + '</b></li>' + (r.list_size > g ? '<li>Off the cold list (opted out, moved to lead management, or no good number) <b>' + (r.list_size - g) + '</b></li>' : '') +
       '<li>Same-day redials (goal 0) <b>' + n(r.repeat_dials) + '</b></li>' +
       '<li>Talks of 1 min+ <b>' + n(r.list_talks_1min) + '</b></li>' +
       '<li>Total dials <b>' + n(r.total_dials) + '</b></li>' +
