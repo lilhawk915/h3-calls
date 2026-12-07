@@ -54,9 +54,9 @@ p.note,.note{color:var(--muted);font-size:15px;font-weight:400}p.cue{margin:14px
   const last = rows.length ? rows[rows.length - 1].day : '';
   document.getElementById('kpi-cards').innerHTML = callers.map((c) => {
     const r = rows.filter((x) => x.caller === c && x.day === last)[0] || rows.filter((x) => x.caller === c).slice(-1)[0];
-    const p = pct(r.list_called_today, r.list_size);
+    const g = r.list_callable || r.list_size; const p = pct(Math.min(r.list_called_today, g), g);
     return '<div class="card"><h3>' + c + ' <span class="muted">' + day(r.day) + '</span></h3>' +
-      '<div class="big ' + cls(p) + '">' + r.list_called_today + ' of ' + r.list_size + '</div><div class="muted">leads called (' + p + '%)</div>' +
+      '<div class="big ' + cls(p) + '">' + Math.min(r.list_called_today, g) + ' of ' + g + '</div><div class="muted">leads called (' + p + '%)</div>' +
       '<div class="meter"><span class="' + cls(p) + '" style="width:' + Math.min(p, 100) + '%"></span></div>' +
       '<ul class="kv"><li>Called this week <b>' + r.list_called_this_week + ' of ' + r.list_size + '</b></li>' +
       '<li>Same-day redials (goal 0) <b>' + n(r.repeat_dials) + '</b></li>' +
@@ -71,7 +71,7 @@ p.note,.note{color:var(--muted);font-size:15px;font-weight:400}p.cue{margin:14px
       const cr = wr.filter((r) => r.caller === c);
       if (!cr.length) return '';
       return cr.map((r, i) => {
-        const p = pct(r.list_called_today, r.list_size);
+        const g = r.list_callable || r.list_size; const p = pct(Math.min(r.list_called_today, g), g);
         return '<tr>' + (i === 0 ? '<th rowspan="' + cr.length + '">' + c + '</th>' : '') +
           '<td>' + day(r.day) + '</td><td class="' + cls(p) + '">' + r.list_called_today + ' / ' + r.list_size + ' (' + p + '%)</td>' +
           '<td>' + n(r.repeat_dials) + '</td><td>' + n(r.list_talks_1min) + '</td><td>' + n(r.total_dials) + '</td><td>' + n(r.text_replies) + '</td><td>' + n(r.tasks_overdue_lead) + '</td></tr>';
